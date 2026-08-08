@@ -1,0 +1,293 @@
+/* =======================================================
+   Student Management System - Stylesheet
+   -------------------------------------------------------
+   Design tokens are declared once as CSS variables at the
+   top, then reused everywhere below. Change a value here
+   and the whole site updates.
+   ======================================================= */
+
+:root {
+  /* Colors */
+  --color-bg: #F3F5F9;
+  --color-surface: #FFFFFF;
+  --color-navy: #16233F;
+  --color-navy-2: #24345C;
+  --color-accent: #C98A25;     /* mustard - primary actions */
+  --color-accent-dark: #A3701B;
+  --color-teal: #0E7C7B;       /* secondary actions */
+  --color-success: #1D8A4E;
+  --color-danger: #C23B3B;
+  --color-danger-dark: #A22F2F;
+  --color-muted: #64748B;
+  --color-border: #E2E6ED;
+  --color-text: #1E2433;
+
+  /* Type */
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(22, 35, 63, 0.06), 0 4px 14px rgba(22, 35, 63, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+
+/* ---------------- Header ---------------- */
+.topbar {
+  background: linear-gradient(135deg, var(--color-navy), var(--color-navy-2));
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 32px;
+}
+
+.topbar__brand { display: flex; align-items: center; gap: 14px; }
+
+.topbar__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.topbar__brand h1 { font-size: 22px; }
+
+.topbar__tag {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #C8D1E6;
+  letter-spacing: 0.3px;
+}
+
+.topbar__stats { display: flex; gap: 28px; }
+
+.stat { text-align: right; }
+.stat__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-accent);
+}
+.stat__label {
+  display: block;
+  font-size: 11px;
+  color: #C8D1E6;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ---------------- Message banner ---------------- */
+.message {
+  margin: 18px 32px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+.message--success {
+  background: #E7F6ED;
+  border-color: #BFE6CC;
+  color: var(--color-success);
+}
+.message--error {
+  background: #FBEAEA;
+  border-color: #F1C3C3;
+  color: var(--color-danger-dark);
+}
+
+/* ---------------- Layout ---------------- */
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  padding: 24px 32px 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .topbar { padding: 18px 20px; }
+  .layout { padding: 18px 20px 32px; }
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.card h2 { font-size: 18px; margin-bottom: 16px; color: var(--color-navy); }
+
+/* ---------------- Form ---------------- */
+.field { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.field input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: #FBFCFE;
+  color: var(--color-text);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 138, 37, 0.18);
+}
+
+.field input.invalid { border-color: var(--color-danger); }
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 12px;
+  min-height: 14px;
+  display: block;
+}
+
+.form-actions { display: flex; gap: 10px; margin-top: 6px; }
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.06s ease, opacity 0.15s ease;
+  font-family: var(--font-body);
+}
+.btn:active { transform: translateY(1px); }
+
+.btn--primary { background: var(--color-accent); color: #fff; }
+.btn--primary:hover { background: var(--color-accent-dark); }
+
+.btn--secondary { background: var(--color-teal); color: #fff; }
+.btn--secondary:hover { opacity: 0.9; }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+}
+.btn--ghost:hover { background: #F0F2F6; }
+
+.btn--danger { background: var(--color-danger); color: #fff; }
+.btn--danger:hover { background: var(--color-danger-dark); }
+
+.btn--small { padding: 6px 12px; font-size: 12.5px; border-radius: 6px; }
+
+/* ---------------- Table card ---------------- */
+.table-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search-box { display: flex; gap: 8px; }
+.search-box input {
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 200px;
+}
+.search-box input:focus {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(14, 124, 123, 0.15);
+}
+
+.table-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #F6F8FB;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid var(--color-border);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+tbody tr:hover { background: #FAFBFD; }
+
+.grade-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.grade-A, .grade-Aplus { background: #E7F6ED; color: var(--color-success); }
+.grade-B, .grade-C { background: #FDF3DE; color: var(--color-accent-dark); }
+.grade-D, .grade-F { background: #FBEAEA; color: var(--color-danger-dark); }
+
+.row-actions { display: flex; gap: 8px; }
+
+.empty-state {
+  text-align: center;
+  color: var(--color-muted);
+  padding: 30px 10px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 12.5px;
+  padding: 20px;
+}
