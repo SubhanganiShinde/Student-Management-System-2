@@ -37,7 +37,7 @@ public class Main {
     private static final StudentManager manager = new StudentManager();
 
     public static void main(String[] args) throws IOException {
-        int port = 8081;
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8081"));
 
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
